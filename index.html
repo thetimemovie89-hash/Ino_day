@@ -1,0 +1,959 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Инаят 💗</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+  color: #713d59;
+  background: linear-gradient(135deg,#ffe3ed,#f8d8ff,#fff0f5);
+  overflow-x: hidden;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  max-width: 590px;
+  text-align: center;
+  background: rgba(255,255,255,.9);
+  padding: 30px 22px;
+  border-radius: 28px;
+  box-shadow: 0 12px 40px rgba(170,90,130,.16);
+  animation: appear .45s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.screen.active { display: block; }
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+h1 { font-size: 34px; margin: 8px 0 14px; }
+h2 { font-size: 25px; }
+p { line-height: 1.6; font-size: 17px; }
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 23px;
+  margin: 7px;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  background: #e98bb5;
+  color: white;
+  transition: .2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  background: #d96e9e;
+}
+
+.heart {
+  color: #ec78a9;
+  font-size: 32px;
+  animation: beat 1.3s infinite;
+}
+
+@keyframes beat {
+  50% { transform:scale(1.18); }
+}
+
+.answers {
+  display: grid;
+  gap: 11px;
+  margin-top: 24px;
+}
+
+.answers button {
+  width: 100%;
+  margin: 0;
+  background: #f5c2d9;
+  color: #713d59;
+}
+
+.answers button:hover { background:#eda2c5; }
+
+#questionNumber {
+  color: #bd7397;
+  font-size: 14px;
+}
+
+/* МУЗЫКА */
+
+.music-box {
+  background: #fff0f6;
+  border-radius: 20px;
+  padding: 15px;
+  margin: 20px auto;
+}
+
+.music-box p {
+  font-size: 15px;
+  margin: 5px;
+}
+
+.music-box iframe {
+  width: 100%;
+  height: 190px;
+  border: 0;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+
+/* ТОРТ И 20 СВЕЧЕЙ */
+
+.cake-area {
+  position: relative;
+  height: 260px;
+  margin: 24px auto 8px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.cake {
+  position: relative;
+  width: 230px;
+  height: 105px;
+  border-radius: 15px 15px 25px 25px;
+  background: #e99aba;
+  box-shadow: inset 0 -12px rgba(190,95,140,.18);
+}
+
+.cake::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: 0;
+  width: 100%;
+  height: 35px;
+  background: #fff0f5;
+  border-radius: 50%;
+}
+
+.cake::after {
+  content: "♡  ♡  ♡";
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  color: white;
+  font-size: 24px;
+}
+
+.candle-area {
+  position: absolute;
+  bottom: 105px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(230px,88vw);
+  display: grid;
+  grid-template-columns: repeat(8,1fr);
+  gap: 7px 5px;
+  justify-items: center;
+  z-index: 2;
+}
+
+.candle {
+  position: relative;
+  width: 15px;
+  height: 42px;
+  padding: 0;
+  margin: 0;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    45deg,#fff 0 5px,#e98bb5 5px 9px
+  );
+}
+
+.candle.off {
+  opacity: .45;
+  transform: translateY(8px);
+  cursor: default;
+}
+
+.flame {
+  position: absolute;
+  top: -17px;
+  left: 4px;
+  width: 8px;
+  height: 14px;
+  background: #ffb52e;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #ffbd43;
+  animation: flicker .5s infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes flicker {
+  to { transform:scale(1.15) rotate(5deg); }
+}
+
+.candle.off .flame { display:none; }
+
+#compliment {
+  min-height: 58px;
+  font-size: 21px;
+  font-weight: bold;
+  color: #d96e9e;
+  margin-top: 14px;
+}
+
+#birthdayText {
+  display: none;
+  animation: appear .4s ease;
+}
+
+.progress {
+  width: 100%;
+  height: 9px;
+  background: #f5d7e5;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+#candleProgress {
+  width: 0%;
+  height: 100%;
+  background: #e98bb5;
+  transition: width .25s;
+}
+
+/* КОНВЕРТ */
+
+.letter-wrap {
+  margin: 28px auto;
+  width: min(280px,90%);
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 175px;
+  margin: auto;
+  cursor: pointer;
+  background: #f4b8d1;
+  border-radius: 8px;
+  box-shadow: 0 9px 22px #a75c7a25;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f8cadd;
+  clip-path: polygon(0 0,50% 58%,100% 0);
+  transform-origin: top;
+  transition: transform .65s;
+  z-index: 3;
+}
+
+.envelope.open:before {
+  transform: rotateX(180deg);
+}
+
+.envelope:after {
+  content: "💌";
+  position: absolute;
+  font-size: 48px;
+  left: 50%;
+  top: 56%;
+  transform: translate(-50%,-50%);
+  z-index: 4;
+}
+
+#letterText {
+  display: none;
+  background: #fff7fb;
+  border: 1px solid #f3c7da;
+  border-radius: 18px;
+  padding: 20px;
+  margin: 18px 0;
+  text-align: left;
+  animation: appear .5s ease;
+}
+
+/* БАНОЧКА */
+
+.jar {
+  width: 190px;
+  min-height: 210px;
+  margin: 25px auto 15px;
+  padding: 18px 12px 12px;
+  border: 4px solid #d9a6c0;
+  border-top: 9px solid #d9a6c0;
+  border-radius: 22px 22px 35px 35px;
+  background: rgba(255,240,248,.72);
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 8px;
+  box-shadow: inset 0 0 18px #f3c9dd;
+}
+
+.star {
+  border: 0;
+  margin: 0;
+  padding: 3px;
+  background: transparent;
+  color: #d99abb;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.star:hover {
+  background: transparent;
+  transform: scale(1.2);
+}
+
+.star.used { color: #f0b33e; }
+
+#wishText {
+  min-height: 58px;
+  color: #c85d91;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+/* ПОДАРОК */
+
+.gift {
+  width: 170px;
+  height: 135px;
+  background: #e98bb5;
+  margin: 35px auto 20px;
+  position: relative;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 10px 22px #a75c7a22;
+}
+
+.gift:before {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 100%;
+  left: 71px;
+  background: #fff0f5;
+}
+
+.gift:after {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 25px;
+  left: -10px;
+  top: -20px;
+  border-radius: 6px;
+  background: #d96e9e;
+}
+
+.gift.open { animation: giftPop .6s ease; }
+
+@keyframes giftPop {
+  50% { transform:scale(1.1) rotate(-3deg); }
+}
+
+.bow {
+  position: absolute;
+  z-index: 2;
+  left: 55px;
+  top: -44px;
+  font-size: 42px;
+}
+
+#giftMessage {
+  display: none;
+  animation: appear .5s ease;
+}
+
+.small {
+  font-size: 12px;
+  opacity: .7;
+}
+
+.floating-heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: floatUp 6s linear forwards;
+  z-index: 0;
+  opacity: .75;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width:420px) {
+  .screen { padding:27px 17px; }
+  .candle-area { width:205px; gap:6px 4px; }
+  .candle { width:13px; height:38px; }
+  h1 { font-size:29px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- СТАРТ -->
+
+<section class="screen active" id="startScreen">
+  <div class="heart">♡</div>
+  <h1>Для Инаят 💗</h1>
+  <p>У меня для тебя кое-что особенное...</p>
+  <p>Но сначала придётся пройти небольшой тест 🌸</p>
+
+  <div class="music-box">
+    <p><b>🎵 Любимая песня Инаят</b></p>
+    <p>Mac Miller ft. Ariana Grande — My Favourite Part</p>
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/J_8xCOSekog?playsinline=1&rel=0"
+      title="My Favourite Part"
+      allow="encrypted-media; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+    <p class="small">Нажми Play, чтобы включить песню 💗</p>
+  </div>
+
+  <button onclick="startQuiz()">Начать</button>
+</section>
+
+<!-- ВИКТОРИНА -->
+
+<section class="screen" id="quizScreen">
+  <div class="heart">♡</div>
+  <p id="questionNumber"></p>
+  <h2 id="questionText"></h2>
+  <div class="answers" id="answers"></div>
+</section>
+
+<!-- ТОРТ -->
+
+<section class="screen" id="cakeScreen">
+  <div class="heart">♡</div>
+  <h1>Тебе сегодня 16! 🎂</h1>
+  <p>Перед тобой 20 свечей. Каждая — ещё одна причина напомнить, какая ты замечательная.</p>
+
+  <div class="cake-area">
+    <div class="candle-area" id="candleArea"></div>
+    <div class="cake"></div>
+  </div>
+
+  <p>Нажимай на свечи по одной 💗</p>
+  <div id="compliment">Нажми на любую свечку!</div>
+
+  <div class="progress">
+    <div id="candleProgress"></div>
+  </div>
+
+  <p id="candleCount">Погашено: 0 из 20</p>
+
+  <div id="birthdayText">
+    <h2>Все 20 свечей погашены! 💗</h2>
+    <p>Надеюсь, твоё желание обязательно сбудется!</p>
+    <button onclick="showBirthday()">Продолжить</button>
+  </div>
+</section>
+
+<!-- ПОЗДРАВЛЕНИЕ -->
+
+<section class="screen" id="birthdayScreen">
+  <div class="heart">♡</div>
+  <h1>С днём рождения, Инаят! 💗</h1>
+
+  <p>
+    Сегодня твой особенный день — тебе исполняется 16 лет!
+    Желаю тебе море счастья, искренних улыбок,
+    незабываемых моментов и исполнения всех желаний.
+  </p>
+
+  <p>
+    Пусть рядом всегда будут люди, которые ценят тебя,
+    поддерживают и делают каждый день чуточку лучше.
+  </p>
+
+  <p>
+    Никогда не переставай мечтать, улыбайся чаще
+    и оставайся такой же замечательной!
+  </p>
+
+  <p>Ты заслуживаешь всего самого прекрасного! 🌸</p>
+
+  <div class="music-box">
+    <h2>Немного о тебе 💗</h2>
+    <p>💜 Чонгук — отдельная любовь</p>
+    <p>🧸 Ты любишь детей</p>
+    <p>📐 Математика — точно не любимый предмет</p>
+    <p>🎬 Любимая дорама — Itaewon Class</p>
+    <p>🎵 Любимая песня — My Favourite Part</p>
+  </div>
+
+  <button onclick="showJar()">У меня есть для тебя кое-что ещё...</button>
+</section>
+
+<!-- БАНОЧКА ЖЕЛАНИЙ -->
+
+<section class="screen" id="jarScreen">
+  <div class="heart">♡</div>
+  <h1>Баночка желаний ✨</h1>
+  <p>Внутри спрятаны 20 маленьких пожеланий. Нажимай на звёздочки и открывай их по одной.</p>
+
+  <div class="jar" id="wishJar"></div>
+
+  <div id="wishText">Выбери любую звёздочку ⭐</div>
+  <p id="wishCount">Открыто: 0 из 20</p>
+
+  <button id="letterButton" style="display:none" onclick="showLetter()">
+    Открыть секретное письмо 💌
+  </button>
+</section>
+
+<!-- ПИСЬМО -->
+
+<section class="screen" id="letterScreen">
+  <div class="heart">♡</div>
+  <h1>Одно секретное письмо 💌</h1>
+  <p>Кажется, здесь для тебя кое-что написали...</p>
+
+  <div class="letter-wrap">
+    <div class="envelope" id="envelope"
+      onclick="openLetter()" role="button" tabindex="0">
+    </div>
+  </div>
+
+  <p id="envelopeHint">Нажми на конверт, чтобы открыть его</p>
+
+  <div id="letterText">
+    <h2>Дорогая Инаят! 💗</h2>
+    <p>
+      Хочу пожелать тебе, чтобы впереди было как можно больше
+      счастливых дней, приятных неожиданностей и моментов,
+      которые захочется вспоминать с улыбкой.
+    </p>
+    <p>
+      Пусть всё, о чём ты мечтаешь, постепенно становится реальностью.
+      Не сомневайся в себе, цени себя и никогда не забывай,
+      насколько ты особенная.
+    </p>
+    <p>С днём рождения! 🌷</p>
+  </div>
+
+  <button id="giftButton" style="display:none" onclick="showGift()">
+    И последний сюрприз 🎁
+  </button>
+</section>
+
+<!-- ФИНАЛЬНЫЙ ПОДАРОК -->
+
+<section class="screen" id="giftScreen">
+  <div class="heart">♡</div>
+  <h1>Для тебя — последний подарок 🎁</h1>
+  <p>Ты дошла до самого конца. Осталось открыть коробочку!</p>
+
+  <div class="gift" id="giftBox" onclick="openGift()">
+    <span class="bow">🎀</span>
+  </div>
+
+  <p id="giftHint">Нажми на подарок</p>
+
+  <div id="giftMessage">
+    <h2>С 16-летием, Инаят! 💗</h2>
+    <p>
+      Пусть этот год будет ярким, добрым и незабываемым.
+      Пусть сбываются мечты, рядом будут любимые люди,
+      а поводов улыбаться становится всё больше!
+    </p>
+    <div class="heart">♡</div>
+    <p>С праздником! 🌸</p>
+  </div>
+</section>
+
+<script>
+
+/* ВОПРОСЫ */
+
+const questions = [
+  {
+    question:"Когда у Инаят день рождения?",
+    answers:["8 января","12 февраля","1 сентября","25 декабря"],
+    correct:"8 января"
+  },
+  {
+    question:"Какая любимая группа Инаят?",
+    answers:["BLACKPINK","BTS","Stray Kids","EXO"],
+    correct:"BTS"
+  },
+  {
+    question:"В каком классе Инаят пришла в Silk Way?",
+    answers:["5 класс","6 класс","7 класс","8 класс"],
+    correct:"7 класс"
+  },
+  {
+    question:"Одна из лучших дорам Инаят?",
+    answers:["Истинная красота","Слабый герой","Игра в кальмара","Потомки солнца"],
+    correct:"Слабый герой"
+  },
+  {
+    question:"Какой город лучше?",
+    answers:["Алматы","Астана","Шымкент","Ташкент"],
+    correct:"Астана"
+  },
+  {
+    question:"Любимый шоколад Инаят?",
+    answers:["Milka","Snickers и Kinder Bueno","Twix","Ritter Sport"],
+    correct:"Snickers и Kinder Bueno"
+  },
+  {
+    question:"Какой напиток самый лучший?",
+    answers:["Fanta","Sprite","Обычная Coca-Cola","Pepsi"],
+    correct:"Обычная Coca-Cola"
+  }
+];
+
+const finalQuestion = {
+  question:"У какой королевы дорам и главной фанатки Чонгука день рождения?",
+  answers:["Инаят"],
+  correct:"Инаят"
+};
+
+/* 20 КОМПЛИМЕНТОВ */
+
+const compliments = [
+  "Ты невероятно красивая 💗",
+  "У тебя самая искренняя улыбка 🌸",
+  "Ты очень добрая 🥹",
+  "Ты особенная, и это факт ✨",
+  "Ты умеешь делать день лучше ☀️",
+  "Ты очень милая 🤍",
+  "У тебя прекрасное чувство юмора 😂",
+  "Ты заслуживаешь самого лучшего 🌷",
+  "Ты удивительная ⭐",
+  "Ты неповторимая 💎",
+  "Ты очень заботливая 🫶",
+  "В тебе столько света 🌟",
+  "Ты достойна исполнения всех мечт 💫",
+  "Ты прекрасна такой, какая ты есть 🦋",
+  "Твоя улыбка бесценна 💕",
+  "Ты умеешь радовать окружающих 🌹",
+  "Ты настоящая звёздочка ⭐",
+  "Ты заслуживаешь тысячи счастливых моментов 🎀",
+  "Мир становится ярче благодаря тебе 🌈",
+  "И самое главное — оставайся собой! 💗"
+];
+
+/* 20 ПОЖЕЛАНИЙ */
+
+const wishes = [
+  "Пусть сбудется твоя самая заветная мечта ✨",
+  "Пусть каждый день приносит повод улыбнуться ☀️",
+  "Желаю тебе незабываемых путешествий 🌍",
+  "Пусть рядом всегда будут искренние люди 🤍",
+  "Пусть у тебя всё получается 🌷",
+  "Желаю побольше любимой музыки 🎧",
+  "Пусть каждый вечер будет уютным 🌙",
+  "Пусть жизнь удивляет приятными моментами 💗",
+  "Желаю никогда не бояться мечтать ⭐",
+  "Пусть все мечты становятся реальностью 💫",
+  "Побольше неожиданных подарков 🎁",
+  "Желаю всегда гордиться собой 💎",
+  "Пусть дружба приносит только счастье 🌸",
+  "Пусть любимые дорамы никогда не заканчиваются 🍿",
+  "Побольше встреч с любимыми людьми 🫶",
+  "Пусть BTS всегда радуют новыми моментами 💜",
+  "Желаю встретить ещё много прекрасных людей 🦋",
+  "Пусть Чонгук чаще радует тебя своим творчеством 🐰",
+  "Пусть детские улыбки всегда поднимают настроение 🧸",
+  "И самое главное — будь счастлива! 💕"
+];
+
+let quizQuestions = [];
+let currentQuestion = 0;
+let blownCandles = new Set();
+let openedWishes = new Set();
+let letterOpened = false;
+let giftOpened = false;
+
+const $ = id => document.getElementById(id);
+
+/* ЭКРАНЫ */
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  $(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ПЕРЕМЕШИВАНИЕ */
+
+function shuffle(array) {
+  const result = [...array];
+
+  for(let i=result.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [result[i],result[j]]=[result[j],result[i]];
+  }
+
+  return result;
+}
+
+/* ВИКТОРИНА */
+
+function startQuiz() {
+  currentQuestion=0;
+
+  quizQuestions=shuffle(questions).map(q => ({
+    ...q,
+    answers:shuffle(q.answers)
+  }));
+
+  quizQuestions.push(finalQuestion);
+
+  showScreen("quizScreen");
+  showQuestion();
+}
+
+function showQuestion() {
+  const q=quizQuestions[currentQuestion];
+
+  $("questionNumber").textContent =
+    "Вопрос " + (currentQuestion+1) + " из 8";
+
+  $("questionText").textContent=q.question;
+
+  const box=$("answers");
+  box.innerHTML="";
+
+  q.answers.forEach(answer => {
+    const button=document.createElement("button");
+    button.type="button";
+    button.textContent=answer;
+
+    button.onclick=()=>checkAnswer(answer);
+
+    box.appendChild(button);
+  });
+}
+
+function checkAnswer(answer) {
+  if(answer!==quizQuestions[currentQuestion].correct) {
+    alert("Не совсем! Попробуй пройти всё заново 💗");
+    startQuiz();
+    return;
+  }
+
+  currentQuestion++;
+
+  if(currentQuestion>=quizQuestions.length) {
+    showCake();
+  } else {
+    showQuestion();
+  }
+}
+
+/* 20 СВЕЧЕЙ */
+
+function showCake() {
+  showScreen("cakeScreen");
+
+  blownCandles=new Set();
+
+  $("candleArea").innerHTML="";
+  $("compliment").textContent="Нажми на любую свечку!";
+  $("candleCount").textContent="Погашено: 0 из 20";
+  $("candleProgress").style.width="0%";
+  $("birthdayText").style.display="none";
+
+  for(let i=0;i<20;i++) {
+    const candle=document.createElement("button");
+
+    candle.type="button";
+    candle.className="candle";
+    candle.setAttribute("aria-label","Свеча "+(i+1));
+
+    const flame=document.createElement("span");
+    flame.className="flame";
+
+    candle.appendChild(flame);
+
+    candle.onclick=()=>blowOneCandle(i,candle);
+
+    $("candleArea").appendChild(candle);
+  }
+}
+
+function blowOneCandle(index,candle) {
+  if(blownCandles.has(index)) return;
+
+  blownCandles.add(index);
+
+  candle.classList.add("off");
+  candle.disabled=true;
+
+  $("compliment").textContent=compliments[index];
+
+  $("candleCount").textContent =
+    `Погашено: ${blownCandles.size} из 20`;
+
+  $("candleProgress").style.width =
+    (blownCandles.size/20*100)+"%";
+
+  if(blownCandles.size===20) {
+    $("compliment").textContent =
+      "А теперь главное — оставайся такой же замечательной! 💗";
+
+    $("birthdayText").style.display="block";
+  }
+}
+
+/* ПОЗДРАВЛЕНИЕ */
+
+function showBirthday() {
+  showScreen("birthdayScreen");
+}
+
+/* БАНОЧКА С 20 ЗВЁЗДАМИ */
+
+function showJar() {
+  showScreen("jarScreen");
+
+  openedWishes=new Set();
+
+  $("wishJar").innerHTML="";
+  $("wishText").textContent="Выбери любую звёздочку ⭐";
+  $("wishCount").textContent="Открыто: 0 из 20";
+  $("letterButton").style.display="none";
+
+  for(let i=0;i<20;i++) {
+    const star=document.createElement("button");
+
+    star.type="button";
+    star.className="star";
+    star.textContent="☆";
+
+    star.onclick=()=>openWish(i,star);
+
+    $("wishJar").appendChild(star);
+  }
+}
+
+function openWish(index,star) {
+  if(openedWishes.has(index)) return;
+
+  openedWishes.add(index);
+
+  star.classList.add("used");
+  star.textContent="★";
+  star.disabled=true;
+
+  $("wishText").textContent=wishes[index];
+
+  $("wishCount").textContent =
+    `Открыто: ${openedWishes.size} из 20`;
+
+  if(openedWishes.size===20) {
+    $("wishText").textContent =
+      "Ты открыла все 20 звёздочек! Пусть каждое пожелание сбудется! 💗";
+
+    $("letterButton").style.display="inline-block";
+  }
+}
+
+/* ПИСЬМО */
+
+function showLetter() {
+  showScreen("letterScreen");
+
+  letterOpened=false;
+
+  $("envelope").classList.remove("open");
+  $("letterText").style.display="none";
+  $("giftButton").style.display="none";
+
+  $("envelopeHint").textContent =
+    "Нажми на конверт, чтобы открыть его";
+}
+
+function openLetter() {
+  if(letterOpened) return;
+
+  letterOpened=true;
+
+  $("envelope").classList.add("open");
+  $("envelopeHint").textContent="Для тебя есть несколько важных слов 💗";
+  $("letterText").style.display="block";
+  $("giftButton").style.display="inline-block";
+}
+
+$("envelope").addEventListener("keydown",e=>{
+  if(e.key==="Enter" || e.key===" ") {
+    e.preventDefault();
+    openLetter();
+  }
+});
+
+/* ПОСЛЕДНИЙ ПОДАРОК */
+
+function showGift() {
+  showScreen("giftScreen");
+
+  giftOpened=false;
+
+  $("giftBox").classList.remove("open");
+  $("giftMessage").style.display="none";
+  $("giftHint").style.display="block";
+}
+
+function openGift() {
+  if(giftOpened) return;
+
+  giftOpened=true;
+
+  $("giftBox").classList.add("open");
+  $("giftHint").style.display="none";
+  $("giftMessage").style.display="block";
+}
+
+/* ПОДАРОЧНЫЕ СЕРДЕЧКИ */
+
+setInterval(() => {
+  const heart=document.createElement("div");
+
+  heart.className="floating-heart";
+  heart.textContent=Math.random()>.5?"💗":"♡";
+
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(15+Math.random()*20)+"px";
+  heart.style.animationDuration=(4+Math.random()*4)+"s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),8000);
+},900);
+
+</script>
+</body>
+</html>
